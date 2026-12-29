@@ -1,5 +1,3 @@
 #!/bin/bash
-# this shows who uses program 
+# Print the effective username
 whoami
-
-
