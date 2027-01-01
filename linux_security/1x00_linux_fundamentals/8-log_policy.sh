@@ -3,7 +3,7 @@ dir="${1%/}"
 group="$2"
 
 mkdir -p "$dir"
-chown root:"$group" "$dir"
+chown root:$2 "$dir"
 chmod 2750 "$dir"
 find "$dir" -type f -exec chown root:"$group" {} + -exec chmod 0640 {} +
 
