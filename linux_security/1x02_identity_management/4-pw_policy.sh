@@ -1,5 +1,5 @@
 #!/bin/bash
-dpkg -s "$1" &>/dev/null || apt-get install -y "$1"
+dpkg -s "$1" &>/dev/null || apt-get install -y $1
 if grep -q '^password.*pam_pwquality\.so' "$2"; then
     sed -i -E 's/^(password.*pam_pwquality\.so).*/\1 retry=3 minlen=12 minclass=3/' "$2"
 else
