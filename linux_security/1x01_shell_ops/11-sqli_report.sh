@@ -1,2 +1,2 @@
 #!/bin/bash
-grep -i "$2" "$1" | sed -E 's/^([^ ]+) [^[]*\[([^] ]+).*/\2,\1/' | sort -t, -k2 > "$3"
+grep -i "$2" "$1" | awk '{print substr($4,2) "," $1}' | sort -t, -k2 > "$3"
