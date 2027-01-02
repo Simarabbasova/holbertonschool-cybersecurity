@@ -1,2 +1,2 @@
 #!/bin/bash
-grep "$2" "$1" | grep -oE 'cmd=[A-Za-z0-9+/=]+' | cut -d= -f2- | base64 -d > "$3"
+grep "$2" "$1" | sed -n 's|.*cmd=\([A-Za-z0-9+/=]*\).*|\1|p' | base64 -d > "$3"
